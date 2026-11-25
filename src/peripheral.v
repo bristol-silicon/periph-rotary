@@ -1,14 +1,13 @@
 /*
- * Copyright (c) 2025 Your Name
+ * Copyright (c) 2026 Bristol Silicon Society (NOR team)
  * SPDX-License-Identifier: Apache-2.0
  */
 
 `default_nettype none
 
-// Change the name of this module to something that reflects its functionality and includes your name for uniqueness
-// For example tqvp_yourname_spi for an SPI peripheral.
-// Then edit tt_wrapper.v line 41 and change tqvp_example to your chosen module name.
-module tqvp_example (
+// BriSS Rotary encoder peripheral. See SPEC.md for what it does.
+// This is still the template example: replace it with the design in SPEC.md.
+module tqvp_briss_rotary (
     input         clk,          // Clock - the TinyQV project clock is normally set to 64MHz.
     input         rst_n,        // Reset_n - low to reset.
 
