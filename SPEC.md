@@ -2,7 +2,7 @@
 
 > Copy this file, fill in every section, and open a pull request.
 > Your team's game team (AND) and integration team (OR) must approve it **before** you write any Verilog.
-> After the December spec freeze, changes need a `spec-change` issue (see CONTRIBUTING.md).
+> After the spec freeze (Fri 29 Jan), changes need a `spec-change` issue (see CONTRIBUTING.md).
 >
 > **New to this?** Read [writing-your-spec.md](https://github.com/bristol-silicon/briss-docs/blob/main/writing-your-spec.md) and the worked [example spec](https://github.com/bristol-silicon/briss-docs/blob/main/example-spec.md) first.
 
@@ -80,9 +80,9 @@ if (buttons & BTN_LEFT) player_x -= 1;
 
 | Version | Done when | Target |
 |---|---|---|
-| v0.1 | Stub: every register exists and reads back; T1 passes | Before Christmas |
-| v0.2 | First real behaviour; T1–Tn for that behaviour pass | Mid February |
-| v1.0 | Everything in this spec; all checks pass; under size budget | Mid March (design freeze) |
+| v0.1 | Stub: every register exists and reads back; T1 passes | Fri 12 Feb |
+| v0.2 | First real behaviour; T1–Tn for that behaviour pass | Fri 5 Mar |
+| v1.0 | Everything in this spec; all checks pass; under size budget | Fri 26 Mar (design freeze) |
 
 ## 8. Open questions
 

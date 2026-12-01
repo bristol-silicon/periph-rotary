@@ -40,7 +40,7 @@ Then open the link Git prints, or go to the repo on GitHub and click **Compare &
 
 ## Changing the spec after the freeze
 
-From mid-December the register table is frozen. To change it:
+From the spec freeze (Fri 29 Jan) the register table is frozen. To change it:
 
 1. Open an issue using the **Spec change** template.
 2. It needs approval from: one owner of this peripheral, one person from AND (game) and one from OR (integration).
