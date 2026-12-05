@@ -1,8 +1,14 @@
-![](../../workflows/test/badge.svg)
+<p align="center"><img src="https://raw.githubusercontent.com/bristol-silicon/.github/main/assets/social-periph-rotary.svg" alt="Rotary encoder · Team NOR" width="100%"></p>
 
 # Rotary encoder
 
+[![tests](../../actions/workflows/test.yaml/badge.svg)](../../actions/workflows/test.yaml) ![Team NOR](https://img.shields.io/badge/team-NOR-C79BFF?style=flat-square) ![status](https://img.shields.io/badge/status-writing%20spec-lightgrey?style=flat-square) [![docs](https://img.shields.io/badge/docs-briss--docs-5CC8FF?style=flat-square)](https://bristol-silicon.github.io/briss-docs/)
+
 **Team:** NOR · **Sub-group:** Rotary · **Owners:** TBD (two names, added at the first session)
+
+**Progress:** 📝 Spec (Fri 29 Jan) → v0.1 (Fri 12 Feb) → v0.2 (Fri 5 Mar) → v1.0 design freeze (Fri 26 Mar)
+
+<!-- Owners: when you reach a milestone, change the "status" badge above, e.g. status-v0.1-blue, status-v0.2-blue, status-v1.0-brightgreen -->
 
 Part of the **Bristol Silicon Society (BriSS)** RISC-V games chip: TinyQV plus our own peripherals, taped out on the Tiny Tapeout GF180 shuttle.
 
