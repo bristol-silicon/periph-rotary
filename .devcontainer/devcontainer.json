@@ -14,7 +14,7 @@
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash"
       },
-      "extensions": ["mshr-h.veriloghdl", "surfer-project.surfer"]
+      "extensions": ["eirikpre.systemverilog", "surfer-project.surfer"]
     }
   },
   "features": {
