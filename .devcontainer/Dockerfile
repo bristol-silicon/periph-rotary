@@ -15,7 +15,10 @@ RUN git clone -b ttsky25a https://github.com/TinyTapeout/tt-support-tools /ttset
 COPY test/requirements.txt /ttsetup/test_requirements.txt
 COPY .devcontainer/copy_tt_support_tools.sh /ttsetup
 
-RUN pip3 install -r /ttsetup/test_requirements.txt -r /ttsetup/tt-support-tools/requirements.txt
+# Install the Tiny Tapeout tools first, then our test tools, as two separate steps,
+# so a version clash between them (e.g. different pytest versions) cannot stop the Codespace building.
+RUN pip3 install -r /ttsetup/tt-support-tools/requirements.txt
+RUN pip3 install -r /ttsetup/test_requirements.txt
 
 # Install verible (for formatting)
 RUN umask 022 && \
