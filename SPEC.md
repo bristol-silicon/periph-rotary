@@ -51,9 +51,11 @@ Only pins listed for this peripheral in the system spec (`briss-docs/system-spec
 
 **This table is the official version.** The game team copies it into `briss_regs.h` by hand, so keep it exact.
 
+**This is a byte peripheral:** at most 16 registers, at offsets 0x0 to 0xF (one per address, not every 4), and each is **8 bits** wide. There's no interrupt, so use a status register the game reads. See [byte peripherals](https://bristol-silicon.github.io/briss-docs/how-peripherals-work.html#byte-peripherals).
+
 | Offset | Name | R/W | Bits | Reset value | Meaning |
 |---|---|---|---|---|---|
-| 0x00 | | | | | |
+| 0x0 | | | | | |
 
 ## 4. Behaviour
 
