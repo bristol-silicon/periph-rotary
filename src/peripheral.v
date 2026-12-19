@@ -1,12 +1,10 @@
 /*
- * Copyright (c) 2026 Bristol Silicon Society (NOR team)
+ * Copyright (c) 2026 Bristol Silicon Society
  * SPDX-License-Identifier: Apache-2.0
  */
 
 `default_nettype none
 
-// BriSS Rotary encoder peripheral. See SPEC.md for what it does.
-// This is still the template example: replace it with the design in SPEC.md.
 module tqvp_briss_rotary (
     input         clk,          // Clock - BriSS runs at 24 MHz (one tick = ~41.7 ns).
     input         rst_n,        // Reset_n - low to reset.
@@ -17,77 +15,43 @@ module tqvp_briss_rotary (
     output [7:0]  uo_out,       // The output PMOD.  Each wire is only connected if this peripheral is selected.
                                 // Note that uo_out[0] is normally used for UART TX.
 
-    input [5:0]   address,      // Address within this peripheral's address space
-    input [31:0]  data_in,      // Data in to the peripheral, bottom 8, 16 or all 32 bits are valid on write.
+    input [3:0]   address,      // Address within this peripheral's address space
 
-    // Data read and write requests from the TinyQV core.
-    input [1:0]   data_write_n, // 11 = no write, 00 = 8-bits, 01 = 16-bits, 10 = 32-bits
-    input [1:0]   data_read_n,  // 11 = no read,  00 = 8-bits, 01 = 16-bits, 10 = 32-bits
+    input         data_write,   // Data write request from the TinyQV core.
+    input [7:0]   data_in,      // Data in to the peripheral, valid when data_write is high.
     
-    output [31:0] data_out,     // Data out from the peripheral, bottom 8, 16 or all 32 bits are valid on read when data_ready is high.
-    output        data_ready,
-
-    output        user_interrupt  // Dedicated interrupt request for this peripheral
+    output [7:0]  data_out      // Data out from the peripheral, set this in accordance with the supplied address
 );
 
     // =====================================================================
     // EXAMPLE CODE: a small working demo, so the tests pass on day one.
     // When you start your own design, DELETE everything from here down to
     // (but not including) `endmodule`, then write your design in its place.
-    // What it does, line by line:
-    // https://bristol-silicon.github.io/briss-docs/example-walkthrough.html
+    // This is a BYTE peripheral: up to 16 registers (address 0x0-0xF),
+    // 8 bits each, no interrupt. See:
+    // https://bristol-silicon.github.io/briss-docs/how-peripherals-work.html#byte-peripherals
     // =====================================================================
 
-    // Implement a 32-bit read/write register at address 0
-    reg [31:0] example_data;
+    // Example: Implement an 8-bit read/write register at address 0
+    reg [7:0] example_data;
     always @(posedge clk) begin
         if (!rst_n) begin
             example_data <= 0;
         end else begin
-            if (address == 6'h0) begin
-                if (data_write_n != 2'b11)              example_data[7:0]   <= data_in[7:0];
-                if (data_write_n[1] != data_write_n[0]) example_data[15:8]  <= data_in[15:8];
-                if (data_write_n == 2'b10)              example_data[31:16] <= data_in[31:16];
+            if (address == 4'h0) begin
+                if (data_write) example_data <= data_in;
             end
         end
     end
 
-    // The bottom 8 bits of the stored data are added to ui_in and output to uo_out.
-    assign uo_out = example_data[7:0] + ui_in;
+    // All output pins must be assigned. If not used, assign to 0.
+    assign uo_out  = ui_in + example_data;  // Example: uo_out is the sum of ui_in and the example register
 
     // Address 0 reads the example data register.  
-    // Address 4 reads ui_in
+    // Address 1 reads ui_in
     // All other addresses read 0.
-    assign data_out = (address == 6'h0) ? example_data :
-                      (address == 6'h4) ? {24'h0, ui_in} :
-                      32'h0;
-
-    // All reads complete in 1 clock
-    assign data_ready = 1;
-    
-    // User interrupt is generated on rising edge of ui_in[6], and cleared by writing a 1 to the low bit of address 8.
-    reg example_interrupt;
-    reg last_ui_in_6;
-
-    always @(posedge clk) begin
-        if (!rst_n) begin
-            example_interrupt <= 0;
-        end
-
-        if (ui_in[6] && !last_ui_in_6) begin
-            example_interrupt <= 1;
-        end else if (address == 6'h8 && data_write_n != 2'b11 && data_in[0]) begin
-            example_interrupt <= 0;
-        end
-
-        last_ui_in_6 <= ui_in[6];
-    end
-
-    assign user_interrupt = example_interrupt;
-
-    // List all unused inputs to prevent warnings
-    // data_read_n is unused as none of our behaviour depends on whether
-    // registers are being read.
-    wire _unused = &{data_read_n, 1'b0};
+    assign data_out = (address == 4'h0) ? example_data :
+                      (address == 4'h1) ? ui_in :
+                      8'h0;    
 
 endmodule
